@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#5A141E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>خطة أحمد 2027 — النسخة السادسة الكاملة</title>
+  <style>
+    :root {
+      --bg: #F5EFE6;
+      --surface: #FFFBF5;
+      --surface-alt: #EFE6D8;
+      --burgundy: #5A141E;
+      --burgundy-deep: #3E0B13;
+      --burgundy-soft: #7A2330;
+      --burgundy-tint: rgba(90, 20, 30, 0.08);
+      --gold: #A67C52;
+      --gold-light: #E6C79C;
+      --text: #241918;
+      --muted: #6C5A55;
+      --border: #E2D5C5;
+      --success: #2A5C43;
+      --success-bg: rgba(42, 92, 67, 0.12);
+      --danger: #8B1E2D;
+      --shadow: 0 10px 30px rgba(62, 11, 19, 0.08);
+      --shadow-hover: 0 16px 38px rgba(62, 11, 19, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: "Segoe UI", "Tahoma", "Apple Arabic", sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 70px; line-height: 1.6; }
+
+    /* ==========================================
+       WIDGET MODE (Premium Android/iOS Card)
+       ========================================== */
+    body.widget-mode {
+      padding: 16px;
+      background: #1B0609;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    body.widget-mode .hero, body.widget-mode .tabs-wrap, body.widget-mode main { display: none !important; }
+    #widgetView { display: none; }
+    body.widget-mode #widgetView {
+      display: flex; flex-direction: column; justify-content: space-between;
+      width: 100%; max-width: 400px; min-height: 290px;
+      background: radial-gradient(circle at top left, #7A2330 0%, #4A0E17 55%, #2D060C 100%);
+      color: #FAF4EC; padding: 20px;
+      border: 1.5px solid rgba(230, 199, 156, 0.55);
+      border-radius: 26px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+    .w-top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid rgba(230,199,156,0.22); padding-bottom: 12px; }
+    .w-clock { font-size: 2.3rem; font-weight: 800; direction: ltr; line-height: 1; letter-spacing: 1px; color: #FFFBF5; }
+    .w-age { font-size: 0.78rem; color: rgba(250,244,236,0.8); margin-top: 5px; }
+    .w-days { background: rgba(230,199,156,0.18); border: 1px solid rgba(230,199,156,0.45); padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; color: var(--gold-light); font-weight: 700; }
+    .w-ring-row { display: flex; align-items: center; gap: 12px; margin: 12px 0; background: rgba(255,251,245,0.06); padding: 10px 12px; border-radius: 14px; }
+    .w-goals { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+    .w-goal-item { background: rgba(255,251,245,0.09); border: 1px solid rgba(255,245,232,0.1); border-radius: 12px; padding: 8px 12px; font-size: 0.86rem; display: flex; justify-content: space-between; align-items: center; }
+    .w-goal-item strong { color: var(--gold-light); font-size: 0.82rem; }
+    .w-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: rgba(250,244,236,0.85); }
+    .w-btn { background: linear-gradient(90deg, #E6C79C, #FAF4EC); color: var(--burgundy-deep); border: none; padding: 7px 14px; border-radius: 999px; font-weight: 800; font-size: 0.78rem; cursor: pointer; }
+
+    /* Hero */
+    .hero { background: linear-gradient(135deg, var(--burgundy-deep) 0%, var(--burgundy) 55%, var(--burgundy-soft) 100%); color: #FAF4EC; padding: 24px 20px 46px; border-bottom: 3px solid var(--gold); }
+    .container { max-width: 1160px; margin: 0 auto; }
+    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .hero-top h1 { font-size: 1.9rem; font-weight: 800; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .badge-pill { background: rgba(255,251,245,0.14); border: 1px solid rgba(255,245,232,0.25); padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; color: #FAF4EC; font-weight: 600; }
+    .widget-toggle { background: var(--gold-light); color: var(--burgundy-deep); border: none; padding: 7px 15px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
+
+    .clock-hub { background: rgba(36, 10, 14, 0.42); border: 1px solid rgba(230, 199, 156, 0.35); border-radius: 20px; padding: 18px; text-align: center; margin-bottom: 12px; }
+    .live-clock { font-size: 2.5rem; font-weight: 800; direction: ltr; letter-spacing: 2px; line-height: 1.1; }
+    .live-date { font-size: 0.9rem; color: rgba(250,244,236,0.88); margin: 4px 0 12px; }
+    .countdown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+    .cd-box { background: rgba(255,251,245,0.09); border: 1px solid rgba(255,245,232,0.18); border-radius: 13px; padding: 9px 7px; }
+    .cd-val { font-size: 1.18rem; font-weight: 800; color: #F2D7B6; display: block; }
+    .cd-lbl { font-size: 0.74rem; color: rgba(250,244,236,0.86); }
+
+    .quote-bar { background: rgba(255,251,245,0.10); border-right: 4px solid var(--gold-light); border-radius: 12px; padding: 10px 15px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.9rem; }
+    .quote-btn { background: rgba(255,251,245,0.2); border: 1px solid rgba(255,245,232,0.3); color: #FAF4EC; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; cursor: pointer; font-weight: 700; }
+
+    /* Tabs */
+    .tabs-wrap { margin-top: -22px; padding: 0 20px; position: relative; z-index: 10; }
+    .tabs { max-width: 1160px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 7px; display: flex; flex-wrap: wrap; gap: 5px; box-shadow: var(--shadow); }
+    .tab-btn { flex: 1 1 110px; border: none; background: transparent; color: var(--muted); padding: 10px 10px; border-radius: 12px; font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .tab-btn:hover { background: var(--burgundy-tint); color: var(--burgundy); }
+    .tab-btn.active { background: var(--burgundy); color: #FAF4EC; }
+
+    main { padding: 22px 20px 0; }
+    .view { display: none; animation: fadeUp 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .section-head h2 { color: var(--burgundy-deep); font-size: 1.28rem; font-weight: 800; }
+    .section-head p { color: var(--muted); font-size: 0.88rem; }
+
+    .mini-progress { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); padding: 10px 16px; border-radius: 14px; box-shadow: var(--shadow); margin-bottom: 16px; flex-wrap: wrap; }
+    .mini-track { flex: 1; min-width: 160px; height: 10px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; }
+    .mini-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--burgundy), var(--gold)); border-radius: 999px; transition: width 0.3s; }
+
+    /* Cards Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); cursor: pointer; transition: 0.2s; border-top: 4px solid var(--burgundy); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--burgundy-soft); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--burgundy-tint); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; border: 1px solid rgba(90,20,30,0.12); }
+    .reorder-btns { display: flex; gap: 4px; }
+    .re-btn { background: var(--surface-alt); border: 1px solid var(--border); color: var(--burgundy); width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-weight: 800; font-size: 0.9rem; }
+    .re-btn:hover { background: var(--burgundy); color: #FAF4EC; }
+    .pill { font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--surface-alt); color: var(--burgundy); border: 1px solid var(--border); }
+    .prog-track { height: 7px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin-bottom: 4px; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--burgundy), var(--gold)); width: 0%; transition: width 0.3s; }
+
+    /* Panels & Forms */
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; overflow-x: auto; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 11px; border: 1px solid transparent; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.15s; }
+    .btn-primary { background: var(--burgundy); color: #FAF4EC; }
+    .btn-primary:hover { background: var(--burgundy-deep); }
+    .btn-outline { background: var(--surface); color: var(--burgundy); border-color: var(--burgundy); }
+    .btn-danger { background: transparent; color: var(--danger); border-color: rgba(139,30,45,0.3); padding: 5px 9px; font-size: 0.78rem; }
+    .input { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.9rem; }
+    .inline-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .inline-form .input { flex: 1 1 160px; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { text-align: right; padding: 11px 13px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    th { background: var(--burgundy); color: #FAF4EC; font-weight: 700; }
+    tbody tr:nth-child(even) { background: rgba(239,230,216,0.35); }
+
+    /* Filter Pills for 50+ Plans */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .filter-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .filter-btn.active { background: var(--burgundy); color: #FAF4EC; border-color: var(--burgundy); }
+
+    /* AI Box */
+    .ai-box { background: #2D0A10; color: #FAF4EC; border-radius: 16px; padding: 16px; margin-top: 12px; border: 1px solid var(--gold); }
+    .ai-out { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 12px; margin-top: 10px; font-size: 0.88rem; white-space: pre-wrap; max-height: 280px; overflow-y: auto; line-height: 1.7; }
+    .api-guide { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px; font-size: 0.88rem; }
+    .api-guide ol { padding-right: 20px; margin-top: 6px; }
+    .api-guide li { margin-bottom: 4px; }
+
+    /* Workout Cards */
+    .wo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .wo-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); }
+    .wo-head { background: linear-gradient(135deg, var(--burgundy-deep), var(--burgundy-soft)); color: #FAF4EC; border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    .wo-head svg { width: 40px; height: 40px; stroke: var(--gold-light); fill: none; stroke-width: 2; flex-shrink: 0; }
+    .wo-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; margin-bottom: 10px; }
+    .wo-list li { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; }
+
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .img-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .img-card img { width: 100%; height: 155px; object-fit: cover; display: block; }
+    .img-card-foot { padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--muted); }
+
+    /* Modal */
+    .backdrop { position: fixed; inset: 0; background: rgba(36,25,24,0.62); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; backdrop-filter: blur(4px); }
+    .backdrop.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; padding: 22px; position: relative; }
+    .close-btn { position: absolute; left: 16px; top: 16px; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--burgundy); font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+    .check-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); margin-bottom: 7px; }
+    .check-row label { display: flex; align-items: flex-start; gap: 9px; flex: 1; cursor: pointer; font-size: 0.9rem; }
+    .check-row input[type="checkbox"] { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--burgundy); cursor: pointer; }
+    .check-row.done { background: var(--success-bg); border-color: rgba(42,92,67,0.25); }
+    .check-row.done span { text-decoration: line-through; color: var(--success); }
+    .note-box { width: 100%; min-height: 80px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg); padding: 10px; font-size: 0.9rem; resize: vertical; }
+    .modal-sub { color: var(--burgundy); font-size: 0.95rem; font-weight: 800; margin: 14px 0 8px; }
+  </style>
+  <link rel="manifest" href="manifest.json" />
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Widget Mode -->
+  <div id="widgetView">
+    <div class="w-top">
+      <div>
+        <div class="w-clock" id="wClock">00:00</div>
+        <div class="w-age" id="wAge">عمرك اليوم: ...</div>
+      </div>
+      <div class="w-days" id="wDays">0 يوم</div>
+    </div>
+    <div class="w-ring-row">
+      <div style="font-size:1.5rem; font-weight:800; color:#E6C79C;" id="wPctNum">0%</div>
+      <div style="flex:1;">
+        <div style="font-size:0.78rem; color:rgba(250,244,236,0.85);">تقدمك الكلي في 2027</div>
+        <div style="height:6px; background:rgba(255,255,255,0.16); border-radius:999px; overflow:hidden; margin-top:4px;">
+          <div id="wBar" style="height:100%; width:0%; background:linear-gradient(90deg,#E6C79C,#FAF4EC);"></div>
+        </div>
+      </div>
+    </div>
+    <div class="w-goals" id="wGoals"></div>
+    <div class="w-foot">
+      <span id="wQuote">«خطوة صغيرة كل يوم»</span>
+      <button class="w-btn" id="exitWidgetBtn">فتح اللوحة</button>
+    </div>
+  </div>
+
+  <!-- Hero Header -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <h1>خطة أحمد 2027 — النسخة الكاملة</h1>
+          <p style="font-size:0.9rem; color:rgba(250,244,236,0.86);">كل شيء رجع وتجمع: الترتيب (↑ ↓)، 50+ خطة إضافية، جدولك، صور السيت أب، المصادر، الودجت، والـ AI</p>
+        </div>
+        <div class="hero-actions">
+          <button class="widget-toggle" id="enterWidgetBtn">📱 وضع الودجت</button>
+          <span class="badge-pill" id="saveBadge">💾 محفوظ تلقائياً</span>
+        </div>
+      </div>
+
+      <div class="clock-hub">
+        <div class="live-clock" id="liveClock">00:00:00</div>
+        <div class="live-date" id="liveDate">...</div>
+        <div class="countdown-grid">
+          <div class="cd-box"><span class="cd-val" id="cdDays">0</span><span class="cd-lbl">يوم باقي على 2028</span></div>
+          <div class="cd-box"><span class="cd-val" id="cdHours">0</span><span class="cd-lbl">ساعة باقية تقريباً</span></div>
+          <div class="cd-box"><span class="cd-val" id="cdSleeps">0</span><span class="cd-lbl">نومة باقية قبل 2028</span></div>
+          <div class="cd-box"><span class="cd-val" id="cdFridays">0</span><span class="cd-lbl">يوم جمعة متبقي</span></div>
+          <div class="cd-box"><span class="cd-val" id="ageGreg">15.33 سنة</span><span class="cd-lbl">عمرك ميلادي (يتحدث يومياً)</span></div>
+          <div class="cd-box"><span class="cd-val" id="ageHijri">15.80 سنة</span><span class="cd-lbl">عمرك هجري (يتحدث يومياً)</span></div>
+        </div>
+      </div>
+
+      <div class="quote-bar">
+        <span id="dailyQuote">«الفرق بين من يتمنى ومن ينجز هو خطوة واحدة صغيرة يكررها كل يوم.»</span>
+        <button class="quote-btn" id="nextQuoteBtn">عبارة ثانية</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full Tabs Bar -->
+  <div class="tabs-wrap">
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="goals">الأهداف (7)</button>
+      <button class="tab-btn" data-tab="extra">50+ خطة إضافية</button>
+      <button class="tab-btn" data-tab="workout">التمارين (MuscleWiki)</button>
+      <button class="tab-btn" data-tab="english">الإنجليزي وSTEP</button>
+      <button class="tab-btn" data-tab="weekly">الجدول الأسبوعي</button>
+      <button class="tab-btn" data-tab="setup">صور السيت أب</button>
+      <button class="tab-btn" data-tab="ai">المساعد الذكي (AI)</button>
+    </nav>
+  </div>
+
+  <main class="container">
+    <!-- 1. Goals Tab -->
+    <section class="view active" id="view-goals">
+      <div class="section-head">
+        <div>
+          <h2>الأهداف الرئيسية (رتبها بالأسهم ↑ ↓)</h2>
+          <p>اضغط على أي هدف لتعديل الخطوات أو إضافة خطوات وملاحظات وصورة</p>
+        </div>
+        <button class="btn btn-primary" id="openNewGoalBtn">+ إضافة هدف جديد</button>
+      </div>
+      <div class="mini-progress">
+        <strong style="color:var(--burgundy);">إجمالي الإنجاز: <span id="overallPct">0%</span></strong>
+        <div class="mini-track"><div class="mini-fill" id="overallFill"></div></div>
+        <span id="overallCount" style="color:var(--muted); font-size:0.85rem;">0 / 0 خطوة</span>
+      </div>
+      <div class="grid" id="goalsGrid"></div>
+    </section>
+
+    <!-- 2. 50+ Extra Plans Tab -->
+    <section class="view" id="view-extra">
+      <div class="section-head">
+        <div>
+          <h2>أكثر من 50 خطة وفكرة جانبية لـ 2027</h2>
+          <p>مقسمة حسب المجال — فلترها، أشر على اللي تخلصه، أو أضف أفكارك الخاصة</p>
+        </div>
+        <span class="pill" id="extraCountBadge">50 / 0 مكتمل</span>
+      </div>
+      <div class="panel">
+        <div class="filter-row" id="extraFilters"></div>
+        <div id="extraList"></div>
+        <form class="inline-form" id="addIdeaForm">
+          <input class="input" id="ideaInput" placeholder="اكتب خطة أو فكرة جديدة..." required />
+          <select class="input" id="ideaCat" style="max-width:170px;">
+            <option value="فلوس ودخل">فلوس ودخل</option>
+            <option value="3D وسيت أب">3D وسيت أب</option>
+            <option value="يوتيوب ومحتوى">يوتيوب ومحتوى</option>
+            <option value="برمجة وAI">برمجة وAI</option>
+            <option value="جسم وصحة">جسم وصحة</option>
+            <option value="تطوير ودراسة">تطوير ودراسة</option>
+          </select>
+          <button class="btn btn-primary" type="submit">+ إضافة خطة</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. Visual Workout Tab -->
+    <section class="view" id="view-workout">
+      <div class="section-head">
+        <div>
+          <h2>خطة بناء الجسم المصورة (أسبوعياً)</h2>
+          <p>كل يوم في بطاقة مستقلة مع رابط مباشر لموقع MuscleWiki المجاني لمشاهدة الأداء الصحيح</p>
+        </div>
+        <a class="btn btn-primary" href="https://musclewiki.com/" target="_blank" style="text-decoration:none;">فتح MuscleWiki المجاني ↗</a>
+      </div>
+      <div class="wo-grid" id="workoutGrid"></div>
+    </section>
+
+    <!-- 4. English & STEP Tab -->
+    <section class="view" id="view-english">
+      <div class="section-head"><h2>مصادر الإنجليزي واختبار STEP</h2></div>
+      <div class="grid">
+        <div class="panel"><h4>1. ZAmericanEnglish</h4><p style="font-size:0.87rem;color:var(--muted);margin:6px 0 10px;">أفضل قناة للتأسيس اليومي والمحادثة بـ 20 دقيقة يومياً.</p><a href="https://www.youtube.com/@ZAmericanEnglish" target="_blank" style="color:var(--burgundy);font-weight:700;">فتح القناة ↗</a></div>
+        <div class="panel"><h4>2. BBC Learning English</h4><p style="font-size:0.87rem;color:var(--muted);margin:6px 0 10px;">مقاطع 6 Minute English لرفع الاستماع وفهم اللهجة الواضحة لاختبار STEP.</p><a href="https://www.bbc.co.uk/learningenglish" target="_blank" style="color:var(--burgundy);font-weight:700;">فتح الموقع ↗</a></div>
+        <div class="panel"><h4>3. هيئة تقويم التعليم (قياس)</h4><p style="font-size:0.87rem;color:var(--muted);margin:6px 0 10px;">البوابة الرسمية للاطلاع على اختبار كفايات اللغة الإنجليزية STEP ومواعيده.</p><a href="https://etec.gov.sa/" target="_blank" style="color:var(--burgundy);font-weight:700;">فتح البوابة ↗</a></div>
+        <div class="panel"><h4>4. Fireship (تعلم من البرمجة)</h4><p style="font-size:0.87rem;color:var(--muted);margin:6px 0 10px;">مقاطع تقنية سريعة مع ترجمة إنجليزية (English Subtitles).</p><a href="https://www.youtube.com/@Fireship" target="_blank" style="color:var(--burgundy);font-weight:700;">فتح القناة ↗</a></div>
+      </div>
+    </section>
+
+    <!-- 5. Weekly Schedule Tab -->
+    <section class="view" id="view-weekly">
+      <div class="section-head">
+        <div>
+          <h2>الجدول الأسبوعي الثابت</h2>
+          <p>متوازن مع وقت خروجك من المدرسة وتقدر تضيف أو تحذف أي صف</p>
+        </div>
+      </div>
+      <div class="panel">
+        <table>
+          <thead><tr><th>اليوم / الوقت</th><th>المهمة</th><th>التفاصيل العملية</th><th style="width:65px;">حذف</th></tr></thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+        <form class="inline-form" id="addScheduleForm">
+          <input class="input" id="schDay" placeholder="اليوم / الوقت" required />
+          <input class="input" id="schTask" placeholder="المهمة" required />
+          <input class="input" id="schDetail" placeholder="التفاصيل" required />
+          <button class="btn btn-primary" type="submit">+ إضافة للجدول</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. Setup Gallery Tab -->
+    <section class="view" id="view-setup">
+      <div class="section-head">
+        <div>
+          <h2>معرض صور السيت أب والمكتب</h2>
+          <p>أضف صور مكتبك الحالية أو القطع اللي ناوي تشتريها (مايك، ميكسر، شاشة، طاولة طابعة)</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="inline-form" style="margin-top:0; align-items:center;">
+          <input class="input" id="setupCaption" placeholder="وصف الصورة (مثال: المايك الجديد / باد XL)" />
+          <label class="btn btn-primary" style="cursor:pointer;">+ رفع صورة<input type="file" id="setupFileInput" accept="image/*" style="display:none;" /></label>
+        </div>
+        <div class="gallery-grid" id="setupGallery"></div>
+      </div>
+    </section>
+
+    <!-- 7. AI Assistant Tab -->
+    <section class="view" id="view-ai">
+      <div class="section-head"><h2>المساعد الذكي (Gemini AI)</h2></div>
+      <div class="panel">
+        <div class="api-guide">
+          <strong style="color:var(--burgundy);">كيف تجيب مفتاح Gemini API مجاناً وتحطه هنا؟</strong>
+          <ol>
+            <li>افتح <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--burgundy);font-weight:700;">Google AI Studio (من هنا)</a> وسجّل دخولك بحساب قوقل.</li>
+            <li>اضغط زر <strong>Create API key</strong> وانسخ المفتاح اللي يبدأ بـ <code>AIza...</code>.</li>
+            <li>الصقه في المربع تحت واضغط <strong>حفظ المفتاح</strong> — بينحفظ في متصفح جهازك فقط.</li>
+          </ol>
+        </div>
+        <div class="inline-form" style="margin-top:0;">
+          <input class="input" id="apiKeyInput" type="password" placeholder="الصق مفتاح AIza... هنا" />
+          <button class="btn btn-primary" id="saveKeyBtn">حفظ المفتاح</button>
+        </div>
+        <div class="ai-box">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input class="input" id="aiQuestionInput" placeholder="اسأل: كيف أبدأ أول طلب 3D؟ أو اقترح لي خطوات زيادة..." style="flex:1; background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.25);" />
+            <button class="btn" style="background:var(--gold-light); color:var(--burgundy-deep);" id="askAiBtn">اسأل AI الآن</button>
+            <button class="btn btn-outline" style="color:#FAF4EC; border-color:#FAF4EC; background:transparent;" id="copyPromptBtn">نسخ البرومبت</button>
+          </div>
+          <div class="ai-out" id="aiOutput">هنا بيظهر رد المساعد الذكي وتفاصيل الخطوات والاقتراحات الإضافية...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Goal Modal -->
+  <div class="backdrop" id="goalBackdrop">
+    <div class="modal">
+      <button class="close-btn" id="closeModal">×</button>
+      <h2 id="mTitle" style="color:var(--burgundy-deep);"></h2>
+      <p id="mSummary" style="color:var(--muted); font-size:0.9rem; margin-bottom:10px;"></p>
+      <div class="modal-sub">الخطوات التفصيلية</div>
+      <div id="mChecklist"></div>
+      <div class="inline-form">
+        <input class="input" id="newStepInput" placeholder="أضف خطوة جديدة..." />
+        <button class="btn btn-primary" id="addStepBtn">+ إضافة</button>
+      </div>
+      <div class="modal-sub">ملاحظاتك الخاصة</div>
+      <textarea class="note-box" id="mNote" placeholder="اكتب أفكارك، روابط، أو أسعار..."></textarea>
+      <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between;">
+        <button class="btn" style="background:var(--gold-light); color:var(--burgundy-deep);" id="askGoalAiBtn">🤖 اسأل AI عن هذا الهدف</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-danger" id="deleteGoalBtn">حذف الهدف</button>
+          <button class="btn btn-primary" id="saveCloseBtn">حفظ وإغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add New Goal Modal -->
+  <div class="backdrop" id="newGoalBackdrop">
+    <div class="modal">
+      <button class="close-btn" id="closeNewGoalModal">×</button>
+      <h2 style="color:var(--burgundy-deep); margin-bottom:10px;">إضافة هدف رئيسي جديد</h2>
+      <form id="newGoalForm" style="display:flex; flex-direction:column; gap:10px;">
+        <input class="input" id="ngTitle" placeholder="عنوان الهدف" required />
+        <input class="input" id="ngTag" placeholder="التصنيف" />
+        <input class="input" id="ngIcon" placeholder="إيموجي" value="🎯" />
+        <textarea class="note-box" id="ngSummary" placeholder="وصف مختصر..."></textarea>
+        <button class="btn btn-primary" type="submit">إضافة وحفظ</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const QUOTES = [
+      "«الفرق بين من يتمنى ومن ينجز هو خطوة واحدة صغيرة يكررها كل يوم.»",
+      "«جسمك هو المشروع الوحيد اللي بتعيش فيه باقي حياتك — استثمر فيه أولاً.»",
+      "«الانضباط أهم من الحماس: الحماس يروح بعد يومين، الانضباط يشيلك سنة.»",
+      "«مشروع صغير شغال اليوم أفضل من فكرة عبقرية نايمة في راسك.»",
+      "«كل عطل تصلحه في الطابعة يعلمك مهارة عملية ما يتعلمها غيرك.»"
+    ];
+
+    const WORKOUTS = [
+      { day: "الأحد", title: "علوي A (صدر + ظهر + ذراع)", svg: `<svg viewBox="0 0 64 64"><path d="M10 32h44M16 20v24M48 20v24M6 25v14M58 25v14" stroke-linecap="round"/></svg>`, items: ["ضغط صدر: 4×10", "سحب عالي للظهر: 4×10", "كتف جانبي: 3×15", "باي/تراي: 3×12"] },
+      { day: "الاثنين", title: "سفلي A (أرجل + بطن)", svg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="14" r="6"/><path d="M32 20v16l-10 18M32 36l10 18M20 28h24" stroke-linecap="round"/></svg>`, items: ["سكوات أو جهاز أرجل: 4×10", "دفع أرجل: 3×12", "رفرفة خلفي: 3×12", "بطات 3×15 + بلانك"] },
+      { day: "الثلاثاء", title: "كارديو وراحة نشطة", svg: `<svg viewBox="0 0 64 64"><path d="M8 34h12l6-16 10 30 8-18 4 4h8" stroke-linecap="round" stroke-linejoin="round"/></svg>`, items: ["مشي سريع 25-30 دقيقة", "نط حبل خفيف", "إطالات للجسم"] },
+      { day: "الأربعاء", title: "علوي B (صدر مائل + ظهر)", svg: `<svg viewBox="0 0 64 64"><path d="M12 42l18-18 14 14 8-8M12 52h40" stroke-linecap="round" stroke-linejoin="round"/></svg>`, items: ["صدر مائل: 4×10", "سحب أرضي: 4×10", "كتف أمامي: 3×12", "ذراع سوبر سيت: 3×12"] },
+      { day: "الخميس", title: "سفلي B + بطن", svg: `<svg viewBox="0 0 64 64"><rect x="18" y="22" width="28" height="28" rx="6"/><path d="M24 14v8M40 14v8M26 36h12" stroke-linecap="round"/></svg>`, items: ["رومانيان ديدلفت خفيف: 4×10", "لانجز: 3×10", "بطات: 4×15", "بلانك 3×45 ثانية"] },
+      { day: "الجمعة والسبت", title: "استشفاء وتغذية", svg: `<svg viewBox="0 0 64 64"><path d="M32 10c-8 10-16 18-16 28a16 16 0 0 0 32 0c0-10-8-18-16-28z"/></svg>`, items: ["نوم 7-8 ساعات", "شرب 2.5 لتر ماء", "بروتين في كل وجبة"] }
+    ];
+
+    const EXTRA_50 = [
+      // فلوس ودخل (9)
+      { cat: "فلوس ودخل", text: "فتح حصالة أو حساب ادخار مستقل لجزء من أي دخل.", done: false },
+      { cat: "فلوس ودخل", text: "تطبيق قاعدة تقسيم الدخل: 50% عدة، 30% ادخار، 20% شخصي.", done: false },
+      { cat: "فلوس ودخل", text: "تسجيل كل مصروف وأرباح نهاية كل شهر في جدول بسيط.", done: false },
+      { cat: "فلوس ودخل", text: "حساب التكلفة الحقيقية لكل طبعة 3D (فيلامنت + كهرباء + وقت).", done: false },
+      { cat: "فلوس ودخل", text: "عرض خدمة طباعة قطع صغيرة لمعارفك وأصدقائك.", done: false },
+      { cat: "فلوس ودخل", text: "بيع أي قطعة قديمة ما تستخدمها في السيت أب لتمويل قطعة جديدة.", done: false },
+      { cat: "فلوس ودخل", text: "تجهيز باقة (عرض 3 قطع) في متجر الـ 3D لرفع قيمة الطلب.", done: false },
+      { cat: "فلوس ودخل", text: "ادخار مبلغ مخصص للطابعة الجديدة المغلقة وعدم لمسه.", done: false },
+      { cat: "فلوس ودخل", text: "تحديد هدف لأول 500 ريال دخل إضافي من مهاراتك.", done: false },
+
+      // 3D وسيت أب (9)
+      { cat: "3D وسيت أب", text: "تنظيم وإخفاء أسلاك المكتب بمسار سفلي.", done: false },
+      { cat: "3D وسيت أب", text: "شراء باد مكتب كبير XL يوحد شكل الكيبورد والماوس.", done: false },
+      { cat: "3D وسيت أب", text: "تخصيص كوستر أو حامل أكواب بعيد عن الكيبورد.", done: false },
+      { cat: "3D وسيت أب", text: "تركيب ستاند سماعة أسفل المكتب.", done: false },
+      { cat: "3D وسيت أب", text: "إضافة إضاءة خلفية دافئة (Bias Lighting) خلف الشاشتين.", done: false },
+      { cat: "3D وسيت أب", text: "شراء نوزلز إضافية وتنظيف سطح PEI للطابعة.", done: false },
+      { cat: "3D وسيت أب", text: "حفظ بروفايل إعدادات طباعة مضمون في Bambu Studio / Cura.", done: false },
+      { cat: "3D وسيت أب", text: "تعلم تصميم قطعة بسيطة أسبوعياً على Fusion 360.", done: false },
+      { cat: "3D وسيت أب", text: "تنظيف الكيس الداخلي للـ PC والمراوح من الغبار كل 3 شهور.", done: false },
+
+      // يوتيوب ومحتوى (9)
+      { cat: "يوتيوب ومحتوى", text: "كتابة بنك أفكار من 20 فكرة جاهزة لمقاطع زيكا.", done: false },
+      { cat: "يوتيوب ومحتوى", text: "اختبار 3 أنواع مختلفة من الهوك في أول 3 ثوانٍ.", done: false },
+      { cat: "يوتيوب ومحتوى", text: "إعادة نشر أفضل مقاطع Shorts على Reels وTikTok.", done: false },
+      { cat: "يوتيوب ومحتوى", text: "تجربة تسجيل صوتك الحقيقي بدل صوت AI في مقطع واحد أسبوعياً.", done: false },
+      { cat: "يوتيوب ومحتوى", text: "تحليل YouTube Studio مرة كل أسبوعين لمعرفة وقت خروج المشاهد.", done: false },
+      { cat: "يوتيوب ومحتوى", text: "عمل مجلد مؤثرات صوتية مفضلة لتسريع المونتاج.", done: false },
+      { cat: "يوتيوب ومحتوى", text: "الرد على أول 10 تعليقات في كل فيديو جديد لتنشيط التفاعل.", done: false },
+      { cat: "يوتيوب ومحتوى", text: "تحضير فكرة أول مقطع طويل (Long-form) عند استقرار الشورتس.", done: false },
+      { cat: "يوتيوب ومحتوى", text: "تجهيز قالب مونتاج ثابت في CapCut يختصر نصف الوقت.", done: false },
+
+      // برمجة وAI (8)
+      { cat: "برمجة وAI", text: "تنظيم جميع مستودعاتك ومشاريعك في GitHub مع ملفات README واضحة.", done: false },
+      { cat: "برمجة وAI", text: "إضافة ميزة جديدة واحدة أسبوعياً لمشروع arabic_desktop_agent.", done: false },
+      { cat: "برمجة وAI", text: "رفع تحديثات مشروع تتبع اليد والـ WebXR وتجربته على الجوال.", done: false },
+      { cat: "برمجة وAI", text: "بناء ملف PDF بورتفوليو يجمع مشاريعك البرمجية والـ 3D.", done: false },
+      { cat: "برمجة وAI", text: "تعلم أساسيات استدعاء APIs ومعالجة JSON في Python.", done: false },
+      { cat: "برمجة وAI", text: "إنشاء مجلد لتخزين أفضل البرومبتات التي تستخدمها باستمرار.", done: false },
+      { cat: "برمجة وAI", text: "تنظيف سطح المكتب ومجلد Downloads مرة كل شهر.", done: false },
+      { cat: "برمجة وAI", text: "تحسين سرعة الكتابة على الكيبورد (Touch Typing) 10 دقائق مرتين أسبوعياً.", done: false },
+
+      // جسم وصحة (8)
+      { cat: "جسم وصحة", text: "شرب 2.5 إلى 3 لتر ماء يومياً.", done: false },
+      { cat: "جسم وصحة", text: "إدخال مصدر بروتين واضح في الفطور والغداء والعشاء.", done: false },
+      { cat: "جسم وصحة", text: "قطع المشروبات الغازية واستبدالها بماء أو دايت عند اللزوم.", done: false },
+      { cat: "جسم وصحة", text: "المشي السريع 25 دقيقة في أيام الراحة من الحديد.", done: false },
+      { cat: "جسم وصحة", text: "النوم 7 إلى 8 ساعات وتقليل السكرول قبل النوم بنصف ساعة.", done: false },
+      { cat: "جسم وصحة", text: "مراجعة أداء التمرين الصحيح على MuscleWiki قبل زيادة الأوزان.", done: false },
+      { cat: "جسم وصحة", text: "تثبيت موعد وزن وصورة تطور مرة واحدة في أول كل شهر.", done: false },
+      { cat: "جسم وصحة", text: "عمل إطالات خفيفة 5 دقائق للظهر والأكتاف بعد الجلوس الطويل على الـ PC.", done: false },
+
+      // تطوير ودراسة (7)
+      { cat: "تطوير ودراسة", text: "حفظ 3 كلمات إنجليزية جديدة يومياً ومراجعتها كل جمعة.", done: false },
+      { cat: "تطوير ودراسة", text: "الاستماع لحلقة واحدة أسبوعياً من BBC 6 Minute English.", done: false },
+      { cat: "تطوير ودراسة", text: "قراءة 10 صفحات أسبوعياً من كتاب تقني أو تطوير ذات.", done: false },
+      { cat: "تطوير ودراسة", text: "توثيق كل إنجاز جديد بلقطة شاشة في مجلد (إنجازات 2027).", done: false },
+      { cat: "تطوير ودراسة", text: "مراجعة خطتك الأسبوعية كل أحد مساءً لمدة 10 دقائق.", done: false },
+      { cat: "تطوير ودراسة", text: "حجز موعد تجريبي لاختبار STEP والتدريب على التجميعات قبلها بشهرين.", done: false },
+      { cat: "تطوير ودراسة", text: "التواصل مع شخص أو مجتمع يشاركك نفس الاهتمامات في البرمجة أو الـ 3D.", done: false }
+    ];
+
+    const DEFAULT_STATE = {
+      apiKey: "",
+      goals: [
+        { id: "fitness", icon: "💪", tag: "الأولوية #1", title: "بناء جسم رياضي ولياقة", summary: "خطة Upper/Lower مصورة مع روابط MuscleWiki المجانية لتعلم الأداء الصحيح.", note: "", steps: [
+          { text: "التسجيل في النادي والالتزام بـ 4 أيام أسبوعياً.", done: false },
+          { text: "زيادة البروتين اليومي وقطع المشروبات الغازية.", done: false },
+          { text: "مراجعة أداء كل تمرين على MuscleWiki قبل ما تسويه.", done: false }
+        ]},
+        { id: "finance", icon: "💰", tag: "هدف رئيسي جديد", title: "الاستقلال المالي والادخار", summary: "تنظيم أي دخل يجيك (من الـ 3D أو اليوتيوب أو المصروف) وتقسيمه بذكاء.", note: "", steps: [
+          { text: "فتح حصالة أو حساب ادخار مخصص للمشاريع.", done: false },
+          { text: "تقسيم أي دخل: 50% تطوير العدة، 30% ادخار، 20% شخصي.", done: false },
+          { text: "تسجيل المصروفات والأرباح في جدول بسيط نهاية كل شهر.", done: false }
+        ]},
+        { id: "3dprint", icon: "🖨️", tag: "دخل ثاني", title: "متجر الطباعة ثلاثية الأبعاد", summary: "حل مشاكل الطابعة، شراء القطع والفيلامنت، والاستمرار نحو طابعة جديدة.", note: "", steps: [
+          { text: "شراء القطع البديلة (نوزلز، سطح PEI) وفيلامنت PLA+ / PETG.", done: false },
+          { text: "اختيار 3 منتجات أسهل وأسرع للطباعة وعالية الطلب.", done: false },
+          { text: "تحديث الإنستقرام بعد أول بوستين وأخذ أول طلب حقيقي.", done: false }
+        ]},
+        { id: "setup", icon: "🖥️", tag: "بيئة عمل", title: "تطوير السيت أب والصوتيات", summary: "مايك + ميكسر + دمج صوتك الحقيقي + شاشة أحسن + طاولة طابعة.", note: "", steps: [
+          { text: "شراء مايك احترافي وذراع + ميكسر صوت.", done: false },
+          { text: "تخصيص طاولة مستقلة للطابعة 3D.", done: false },
+          { text: "تنظيم الأسلاك وإضافة باد XL وإضاءة دافئة.", done: false }
+        ]},
+        { id: "ai_projects", icon: "🤖", tag: "برمجة وAI", title: "3 مشاريع كمبيوتر وAI", summary: "مشاريعك الحالية القابلة للتطوير والبيع أو العرض على GitHub.", note: "", steps: [
+          { text: "تطوير arabic_desktop_agent على GitHub.", done: false },
+          { text: "تطوير تطبيق تتبع اليد والـ WebXR.", done: false },
+          { text: "بناء أداة AI صغيرة تحل مشكلة حقيقية.", done: false }
+        ]},
+        { id: "youtube", icon: "🎬", tag: "دخل عالي", title: "قناة يوتيوب ناجحة (ZIKA)", summary: "الالتزام والتحسين المستمر وتنويع طرق جلب المشاهدات.", note: "", steps: [
+          { text: "نشر 3 إلى 4 مقاطع Shorts أسبوعياً لشخصية زيكا.", done: false },
+          { text: "إعادة النشر على Reels وTikTok واختبار الهوك.", done: false }
+        ]},
+        { id: "english", icon: "🌍", tag: "تعليم", title: "الإنجليزي واختبار STEP", summary: "20-30 دقيقة يومياً من ZAmericanEnglish وBBC وتجميعات STEP.", note: "", steps: [
+          { text: "درس يومي 20 دقيقة + 3 كلمات جديدة.", done: false },
+          { text: "التدريب على نماذج STEP قبل الاختبار بشهرين.", done: false }
+        ]}
+      ],
+      schedule: [
+        { day: "كل يوم (20-30 دقيقة)", task: "الإنجليزي", detail: "ZAmericanEnglish أو BBC + 3 كلمات جديدة." },
+        { day: "الأحد (علوي A)", task: "النادي واللياقة", detail: "تمرين علوي + وجبة بروتين عالية." },
+        { day: "الاثنين (سفلي A + برمجة)", task: "تمرين + مشاريع AI", detail: "تمرين أرجل ثم ساعة برمجة." },
+        { day: "الثلاثاء", task: "كارديو / راحة نشطة", detail: "مشي سريع 25-30 دقيقة." },
+        { day: "الأربعاء (علوي B + برمجة)", task: "تمرين + مشاريع AI", detail: "تمرين علوي ثم ساعة برمجة." },
+        { day: "الخميس (سفلي B)", task: "النادي واللياقة", detail: "تمرين أرجل وبطن." },
+        { day: "الجمعة (ساعتان)", task: "متجر 3D Printing", detail: "صيانة الطابعة وتجهيز المنتجات." },
+        { day: "السبت (ساعتان)", task: "قناة اليوتيوب (ZIKA)", detail: "تسجيل الصوت والمونتاج والنشر." }
+      ],
+      setupImages: [],
+      extraIdeas: EXTRA_50
+    };
+
+    const KEY = "ahmad_2027_v6";
+    let state = loadState();
+    let activeId = null;
+    let activeFilter = "الكل";
+    let quoteIdx = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_STATE));
+      } catch (e) { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(state));
+        const b = document.getElementById("saveBadge");
+        b.textContent = "✅ تم الحفظ";
+        clearTimeout(window._st);
+        window._st = setTimeout(() => b.textContent = "💾 محفوظ تلقائياً", 1200);
+        renderWidget();
+      } catch (e) { alert("المساحة ممتلئة، حاول استخدام صور أصغر."); }
+    }
+
+    function tick() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      document.getElementById("liveClock").textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      document.getElementById("wClock").textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      document.getElementById("liveDate").textContent = now.toLocaleDateString("ar-SA", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+
+      const target = new Date(now.getFullYear() + 1, 0, 1);
+      const diffMs = Math.max(0, target - now);
+      const hrs = Math.floor(diffMs / 3600000);
+      const days = Math.floor(hrs / 24);
+      document.getElementById("cdDays").textContent = days;
+      document.getElementById("cdHours").textContent = hrs.toLocaleString("en-US");
+      document.getElementById("cdSleeps").textContent = days;
+      document.getElementById("cdFridays").textContent = Math.floor(days / 7);
+      document.getElementById("wDays").textContent = `${days} يوم باقي`;
+
+      const dob = new Date(2011, 8, 1);
+      const ageDays = (now - dob) / 86400000;
+      const gAge = (ageDays / 365.2425).toFixed(2);
+      const hAge = (ageDays / 354.3667).toFixed(2);
+      document.getElementById("ageGreg").textContent = `${gAge} سنة`;
+      document.getElementById("ageHijri").textContent = `${hAge} سنة`;
+      document.getElementById("wAge").textContent = `عمرك: ${gAge}م • ${hAge}هـ`;
+    }
+    setInterval(tick, 1000); tick();
+
+    document.getElementById("nextQuoteBtn").onclick = () => {
+      quoteIdx = (quoteIdx + 1) % QUOTES.length;
+      document.getElementById("dailyQuote").textContent = QUOTES[quoteIdx];
+      document.getElementById("wQuote").textContent = QUOTES[quoteIdx];
+    };
+
+    // Widget Mode
+    if (location.search.includes("widget=1")) document.body.classList.add("widget-mode");
+    document.getElementById("enterWidgetBtn").onclick = () => { document.body.classList.add("widget-mode"); renderWidget(); };
+    document.getElementById("exitWidgetBtn").onclick = () => document.body.classList.remove("widget-mode");
+
+    function renderWidget() {
+      const wrap = document.getElementById("wGoals"); wrap.innerHTML = "";
+      let total = 0, done = 0;
+      state.goals.forEach(g => { total += g.steps.length; done += g.steps.filter(s => s.done).length; });
+      state.goals.slice(0, 3).forEach(g => {
+        const d = g.steps.filter(s => s.done).length;
+        wrap.innerHTML += `<div class="w-goal-item"><span>${g.icon} ${g.title}</span><strong>${d}/${g.steps.length}</strong></div>`;
+      });
+      const pct = total ? Math.round(done / total * 100) : 0;
+      document.getElementById("wPctNum").textContent = pct + "%";
+      document.getElementById("wBar").style.width = pct + "%";
+    }
+
+    // Reorder Goals (↑ ↓)
+    function moveGoal(idx, dir, e) {
+      e.stopPropagation();
+      const t = idx + dir;
+      if (t < 0 || t >= state.goals.length) return;
+      [state.goals[idx], state.goals[t]] = [state.goals[t], state.goals[idx]];
+      save(); renderGoals();
+    }
+
+    function renderGoals() {
+      const grid = document.getElementById("goalsGrid"); grid.innerHTML = "";
+      let total = 0, done = 0;
+      state.goals.forEach((g, idx) => {
+        const d = g.steps.filter(s => s.done).length, t = g.steps.length;
+        total += t; done += d;
+        const pct = t ? Math.round(d / t * 100) : 0;
+        const card = document.createElement("div"); card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="card-icon">${g.icon || "🎯"}</div>
+                <span class="pill">${g.tag || "هدف"}</span>
+              </div>
+              <div class="reorder-btns">
+                <button type="button" class="re-btn" title="تقديم" ${idx === 0 ? "disabled style='opacity:0.35'" : ""}>↑</button>
+                <button type="button" class="re-btn" title="تأخير" ${idx === state.goals.length - 1 ? "disabled style='opacity:0.35'" : ""}>↓</button>
+              </div>
+            </div>
+            <h3 style="color:var(--burgundy-deep);margin-top:10px;">${g.title}</h3>
+            <p style="font-size:0.86rem;color:var(--muted);margin-top:4px;">${g.summary || ""}</p>
+          </div>
+          <div>
+            <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+            <div style="font-size:0.78rem;color:var(--muted);display:flex;justify-content:space-between;"><span>${d} من ${t}</span><span>${pct}%</span></div>
+          </div>
+        `;
+        const b = card.querySelectorAll(".re-btn");
+        b[0].onclick = (e) => moveGoal(idx, -1, e);
+        b[1].onclick = (e) => moveGoal(idx, 1, e);
+        card.onclick = () => openModal(g.id);
+        grid.appendChild(card);
+      });
+      const oPct = total ? Math.round(done / total * 100) : 0;
+      document.getElementById("overallPct").textContent = oPct + "%";
+      document.getElementById("overallFill").style.width = oPct + "%";
+      document.getElementById("overallCount").textContent = `${done} / ${total} خطوة`;
+      renderWidget();
+    }
+
+    // 50+ Extra Plans with Filters
+    function renderExtra() {
+      const cats = ["الكل", "فلوس ودخل", "3D وسيت أب", "يوتيوب ومحتوى", "برمجة وAI", "جسم وصحة", "تطوير ودراسة"];
+      const fWrap = document.getElementById("extraFilters"); fWrap.innerHTML = "";
+      cats.forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = `filter-btn ${activeFilter === c ? "active" : ""}`;
+        btn.textContent = c;
+        btn.onclick = () => { activeFilter = c; renderExtra(); };
+        fWrap.appendChild(btn);
+      });
+
+      const list = document.getElementById("extraList"); list.innerHTML = "";
+      let doneCount = 0;
+      state.extraIdeas.forEach((idea, idx) => {
+        if (idea.done) doneCount++;
+        if (activeFilter !== "الكل" && idea.cat !== activeFilter) return;
+        const row = document.createElement("div");
+        row.className = `check-row ${idea.done ? "done" : ""}`;
+        row.innerHTML = `
+          <label><input type="checkbox" ${idea.done ? "checked" : ""}/><span><strong style="color:var(--burgundy);font-size:0.78rem;">[${idea.cat}]</strong> ${idea.text}</span></label>
+          <button type="button" class="btn btn-danger">×</button>
+        `;
+        row.querySelector("input").onchange = (e) => { idea.done = e.target.checked; save(); renderExtra(); };
+        row.querySelector("button").onclick = () => { state.extraIdeas.splice(idx, 1); save(); renderExtra(); };
+        list.appendChild(row);
+      });
+      document.getElementById("extraCountBadge").textContent = `${doneCount} / ${state.extraIdeas.length} مكتمل`;
+    }
+
+    document.getElementById("addIdeaForm").onsubmit = (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("ideaInput");
+      if (!inp.value.trim()) return;
+      state.extraIdeas.unshift({ cat: document.getElementById("ideaCat").value, text: inp.value.trim(), done: false });
+      inp.value = ""; save(); renderExtra();
+    };
+
+    // Goal Modal
+    function openModal(id) {
+      activeId = id;
+      const g = state.goals.find(x => x.id === id);
+      if (!g) return;
+      document.getElementById("mTitle").textContent = `${g.icon} ${g.title}`;
+      document.getElementById("mSummary").textContent = g.summary;
+      document.getElementById("mNote").value = g.note || "";
+      const list = document.getElementById("mChecklist"); list.innerHTML = "";
+      g.steps.forEach((s, idx) => {
+        const row = document.createElement("div");
+        row.className = `check-row ${s.done ? "done" : ""}`;
+        row.innerHTML = `<label><input type="checkbox" ${s.done ? "checked" : ""}/><span>${s.text}</span></label><button type="button" class="btn btn-danger">×</button>`;
+        row.querySelector("input").onchange = (e) => { s.done = e.target.checked; row.classList.toggle("done", s.done); save(); renderGoals(); };
+        row.querySelector("button").onclick = () => { g.steps.splice(idx, 1); save(); openModal(id); renderGoals(); };
+        list.appendChild(row);
+      });
+      document.getElementById("goalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      const g = state.goals.find(x => x.id === activeId);
+      if (g) { g.note = document.getElementById("mNote").value; save(); }
+      document.getElementById("goalBackdrop").classList.remove("open");
+    }
+    document.getElementById("closeModal").onclick = closeModal;
+    document.getElementById("saveCloseBtn").onclick = closeModal;
+    document.getElementById("addStepBtn").onclick = () => {
+      const inp = document.getElementById("newStepInput");
+      const g = state.goals.find(x => x.id === activeId);
+      if (!g || !inp.value.trim()) return;
+      g.steps.push({ text: inp.value.trim(), done: false }); inp.value = "";
+      save(); openModal(activeId); renderGoals();
+    };
+    document.getElementById("deleteGoalBtn").onclick = () => {
+      if (!confirm("حذف هذا الهدف نهائياً؟")) return;
+      state.goals = state.goals.filter(x => x.id !== activeId);
+      save(); document.getElementById("goalBackdrop").classList.remove("open"); renderGoals();
+    };
+
+    // Add New Goal Modal
+    document.getElementById("openNewGoalBtn").onclick = () => document.getElementById("newGoalBackdrop").classList.add("open");
+    document.getElementById("closeNewGoalModal").onclick = () => document.getElementById("newGoalBackdrop").classList.remove("open");
+    document.getElementById("newGoalForm").onsubmit = (e) => {
+      e.preventDefault();
+      state.goals.push({
+        id: "g_" + Date.now(),
+        title: ngTitle.value.trim(),
+        tag: ngTag.value.trim() || "هدف جديد",
+        icon: ngIcon.value.trim() || "🎯",
+        summary: ngSummary.value.trim(),
+        note: "", steps: []
+      });
+      e.target.reset(); ngIcon.value = "🎯";
+      save(); document.getElementById("newGoalBackdrop").classList.remove("open"); renderGoals();
+    };
+
+    // Workout Cards
+    const wGrid = document.getElementById("workoutGrid");
+    WORKOUTS.forEach(w => {
+      wGrid.innerHTML += `
+        <div class="wo-card">
+          <div class="wo-head">${w.svg}<div><span style="font-size:0.78rem;color:#F2D7B6;">${w.day}</span><div style="font-weight:800;">${w.title}</div></div></div>
+          <ul class="wo-list">${w.items.map(i => `<li>${i}</li>`).join("")}</ul>
+          <a href="https://musclewiki.com/" target="_blank" style="color:var(--burgundy);font-weight:700;font-size:0.84rem;text-decoration:none;">مشاهدة الأداء على MuscleWiki ↗</a>
+        </div>
+      `;
+    });
+
+    // Weekly Schedule
+    function renderSchedule() {
+      const body = document.getElementById("scheduleBody"); body.innerHTML = "";
+      state.schedule.forEach((item, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td><strong>${item.day}</strong></td><td>${item.task}</td><td>${item.detail}</td><td><button class="btn btn-danger">×</button></td>`;
+        tr.querySelector("button").onclick = () => { state.schedule.splice(idx, 1); save(); renderSchedule(); };
+        body.appendChild(tr);
+      });
+    }
+    document.getElementById("addScheduleForm").onsubmit = (e) => {
+      e.preventDefault();
+      state.schedule.push({ day: schDay.value.trim(), task: schTask.value.trim(), detail: schDetail.value.trim() });
+      e.target.reset(); save(); renderSchedule();
+    };
+
+    // Setup Gallery
+    function renderSetupGallery() {
+      const wrap = document.getElementById("setupGallery");
+      wrap.innerHTML = state.setupImages.length ? "" : `<p style="color:var(--muted);font-size:0.9rem;">ارفع صور مكتبك أو القطع اللي ناوي تشتريها.</p>`;
+      state.setupImages.forEach((img, idx) => {
+        const card = document.createElement("div"); card.className = "img-card";
+        card.innerHTML = `<img src="${img.src}"/><div class="img-card-foot"><span>${img.caption}</span><button class="btn btn-danger">حذف</button></div>`;
+        card.querySelector("button").onclick = () => { state.setupImages.splice(idx, 1); save(); renderSetupGallery(); };
+        wrap.appendChild(card);
+      });
+    }
+    document.getElementById("setupFileInput").onchange = (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => { state.setupImages.push({ src: r.result, caption: setupCaption.value.trim() || file.name }); setupCaption.value = ""; save(); renderSetupGallery(); };
+      r.readAsDataURL(file); e.target.value = "";
+    };
+
+    // AI Assistant (Gemini API)
+    document.getElementById("apiKeyInput").value = state.apiKey || "";
+    document.getElementById("saveKeyBtn").onclick = () => {
+      state.apiKey = document.getElementById("apiKeyInput").value.trim();
+      save(); alert("تم حفظ مفتاح API محلياً في جهازك!");
+    };
+
+    async function callGemini(promptText) {
+      const out = document.getElementById("aiOutput");
+      if (!state.apiKey) {
+        out.textContent = "⚠️ ما حطيت مفتاح API بعد. اتبع الخطوات فوق لجلب مفتاح مجاني من Google AI Studio والصقه، أو اضغط (نسخ البرومبت).";
+        return;
+      }
+      out.textContent = "⏳ جاري التفكير...";
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${state.apiKey}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+        });
+        const data = await res.json();
+        out.textContent = data?.candidates?.[0]?.content?.parts?.[0]?.text || "تعذر الحصول على رد، تأكد من صحة المفتاح.";
+      } catch (err) {
+        out.textContent = "حدث خطأ في الاتصال. تأكد من الإنترنت ومفتاح API.";
+      }
+    }
+
+    document.getElementById("askAiBtn").onclick = () => {
+      const q = document.getElementById("aiQuestionInput").value.trim();
+      if (!q) return;
+      callGemini(`أنت مساعد شخصي عملي لأحمد (15 سنة، في جدة). جاوب باللهجة السعودية البيضاء بشكل مختصر وعملي واقترح خطوات زيادة قابلة للتنفيذ.\nالسؤال: ${q}`);
+    };
+
+    document.getElementById("copyPromptBtn").onclick = () => {
+      const q = document.getElementById("aiQuestionInput").value.trim() || "اقترح لي خطوات عملية إضافية لأهدافي في 2027.";
+      const txt = `أنت مساعدي الشخصي لخطة 2027. اشرح لي كيف أسوي هذا الشيء عملياً واقترح علي خطوات زيادة:\n${q}`;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(txt).then(() => alert("تم نسخ البرومبت!")).catch(() => fallbackCopy(txt));
+      } else { fallbackCopy(txt); }
+    };
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand("copy"); alert("تم نسخ البرومبت!"); }
+      catch (e) { alert("ما قدرت أنسخ تلقائياً، انسخ السؤال يدوياً."); }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById("askGoalAiBtn").onclick = () => {
+      const g = state.goals.find(x => x.id === activeId);
+      document.getElementById("goalBackdrop").classList.remove("open");
+      document.querySelector('[data-tab="ai"]').click();
+      document.getElementById("aiQuestionInput").value = `كيف أنفذ هدف (${g.title}) عملياً خطوة بخطوة؟ واقترح علي 3 خطوات إضافية.`;
+      document.getElementById("askAiBtn").click();
+    };
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("view-" + btn.dataset.tab).classList.add("active");
+      };
+    });
+
+    renderGoals();
+    renderExtra();
+    renderSchedule();
+    renderSetupGallery();
+  </script>
+</body>
+</html>
